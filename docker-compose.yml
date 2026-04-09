@@ -1,0 +1,79 @@
+# docker-compose.yml
+# ─────────────────────────────────────────────────────────
+# Full-stack Space Mission Control
+# Services: MongoDB · FastAPI backend · React frontend (Nginx)
+#
+# Usage:
+#   docker compose up --build        # build + run everything
+#   docker compose up -d             # detached mode
+#   docker compose logs -f backend   # tail backend logs
+#   docker compose down -v           # stop + remove volumes
+# ─────────────────────────────────────────────────────────
+
+version: "3.9"
+
+services:
+
+  # ── MongoDB ─────────────────────────────────────────────
+  mongo:
+    image: mongo:7
+    container_name: mission_mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - mission_net
+
+  # ── FastAPI backend ──────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: mission_backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - MONGO_URI=mongodb://mongo:27017
+    depends_on:
+      mongo:
+        condition: service_healthy
+    volumes:
+      - ai_models:/app/ai_models   # persist trained ML models
+    networks:
+      - mission_net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  # ── React frontend (Nginx) ───────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: mission_frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - mission_net
+
+volumes:
+  mongo_data:
+  ai_models:
+
+networks:
+  mission_net:
+    driver: bridge

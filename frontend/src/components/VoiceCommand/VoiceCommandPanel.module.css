@@ -1,0 +1,223 @@
+/* src/components/VoiceCommand/VoiceCommandPanel.module.css */
+
+/* ── Floating trigger ───────────────────────────────────── */
+.trigger {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 200;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s var(--ease);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+.trigger:hover {
+  border-color: var(--accent);
+  transform: scale(1.08);
+}
+.triggerActive {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 4px rgba(239,68,68,0.15), 0 4px 20px rgba(0,0,0,0.5);
+}
+.triggerPulse {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--danger);
+  animation: ping 1.2s ease-out infinite;
+}
+@keyframes ping {
+  0%   { transform: scale(1);   opacity: 0.8; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* ── Panel ──────────────────────────────────────────────── */
+.panel {
+  position: fixed;
+  bottom: 84px;
+  right: 24px;
+  z-index: 199;
+  width: 320px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.6);
+  animation: slide-in-up 0.25s var(--ease) both;
+}
+
+/* ── Header ─────────────────────────────────────────────── */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-card);
+}
+.title {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.statusBadge {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+.statusOn  { background: rgba(239,68,68,0.15);  color: var(--danger);  }
+.statusOff { background: rgba(61,96,128,0.2);   color: var(--text-muted); }
+
+.iconBtn {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  border-radius: 4px;
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+.iconBtn:hover { background: var(--bg-raised); color: var(--text-primary); }
+
+/* ── Visualiser ─────────────────────────────────────────── */
+.visualiser {
+  padding: 14px 14px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-height: 72px;
+}
+
+.waveform {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 28px;
+}
+.bar {
+  width: 3px;
+  border-radius: 2px;
+  background: var(--border);
+  height: 8px;
+  transition: background 0.3s;
+}
+.waveformActive .bar {
+  background: var(--accent);
+  animation: wave var(--dur, 0.5s) ease-in-out infinite alternate;
+}
+@keyframes wave {
+  from { height: 4px; }
+  to   { height: 24px; }
+}
+
+.statusText {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-align: center;
+  min-height: 16px;
+}
+
+/* ── Toggle button ──────────────────────────────────────── */
+.toggleBtn {
+  display: block;
+  width: calc(100% - 28px);
+  margin: 0 14px 12px;
+  padding: 8px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.15s var(--ease);
+  border: 1px solid;
+}
+.toggleOn {
+  background: rgba(0,212,255,0.08);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.toggleOn:hover  { background: rgba(0,212,255,0.16); }
+.toggleOff {
+  background: rgba(239,68,68,0.08);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.toggleOff:hover { background: rgba(239,68,68,0.16); }
+
+/* ── Help grid ──────────────────────────────────────────── */
+.helpGrid {
+  padding: 8px 14px 14px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+.helpTitle {
+  font-family: var(--font-display);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.helpItem {
+  display: grid;
+  grid-template-columns: 10px 1fr auto;
+  gap: 6px;
+  align-items: baseline;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 10px;
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+}
+.helpIcon { color: var(--accent); }
+.helpDesc { font-size: 9px; color: var(--text-muted); }
+
+/* ── History ────────────────────────────────────────────── */
+.history {
+  max-height: 160px;
+  overflow-y: auto;
+  padding: 0 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.historyEmpty {
+  font-size: 10px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  text-align: center;
+  padding: 8px 0;
+  line-height: 1.6;
+}
+.historyItem {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  font-size: 10px;
+  font-family: var(--font-mono);
+  padding: 3px 0;
+  animation: slide-in-right 0.15s var(--ease) both;
+}
+.historyTs { color: var(--text-muted); font-size: 9px; flex-shrink: 0; }
+
+.hist_transcript { color: var(--text-secondary); }
+.hist_command    { color: var(--success); }
+.hist_error      { color: var(--danger); }

@@ -1,0 +1,78 @@
+/* src/components/SatCard/SatCard.module.css */
+
+.card {
+  padding: 0;
+  overflow: hidden;
+  animation: slide-in-up 0.35s var(--ease) both;
+  transition: transform 0.15s var(--ease), box-shadow 0.15s var(--ease);
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+.accentBar {
+  height: 3px;
+  width: 100%;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 12px 14px 8px;
+}
+
+.satName {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.satId {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.healthBadge { text-align: right; }
+.healthValue {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+}
+.healthLabel {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+
+.gauges {
+  display: flex;
+  justify-content: space-around;
+  padding: 4px 14px 8px;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 0 14px 10px;
+}
+
+.healthBar {
+  padding: 0 14px 10px;
+}
+
+.spark {
+  padding: 0 14px 10px;
+}
+
+.offlineMsg {
+  padding: 20px 14px;
+  text-align: center;
+}

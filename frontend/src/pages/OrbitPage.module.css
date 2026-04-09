@@ -1,0 +1,118 @@
+/* src/pages/OrbitPage.module.css */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 48px - 32px);
+  gap: 0;
+}
+
+/* ── Controls bar ─────────────────────────────────────────── */
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 8px 8px 0 0;
+  flex-shrink: 0;
+}
+
+/* ── Canvas wrapper ───────────────────────────────────────── */
+.canvasWrap {
+  position: relative;
+  flex: 1;
+  background: var(--bg-void);
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  overflow: hidden;
+  min-height: 0;
+}
+
+.canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  cursor: grab;
+}
+.canvas:active { cursor: grabbing; }
+
+/* ── Legend ───────────────────────────────────────────────── */
+.legend {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(8, 15, 23, 0.85);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+  pointer-events: all;
+  transition: border-color 0.2s, background 0.2s;
+  backdrop-filter: blur(4px);
+}
+.legendItem:hover {
+  background: rgba(22, 34, 50, 0.95);
+}
+
+/* ── Info panel ───────────────────────────────────────────── */
+.infoPanel {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 240px;
+  background: rgba(8, 15, 23, 0.92);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+  backdrop-filter: blur(8px);
+  animation: slide-in-right 0.2s var(--ease) both;
+}
+
+/* ── Hint ─────────────────────────────────────────────────── */
+.hint {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  background: rgba(8,15,23,0.7);
+  padding: 4px 12px;
+  border-radius: 4px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* ── Bottom telemetry strip ───────────────────────────────── */
+.strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.stripItem {
+  background: var(--bg-panel);
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+  border-right: 1px solid var(--border);
+}
+.stripItem:last-child { border-right: none; }
+.stripItem:hover      { background: var(--bg-hover); }
